@@ -40,6 +40,16 @@
             line-height: 1.6;
             overflow-x: hidden;
             min-height: 100vh;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        img,
+        video,
+        iframe,
+        canvas {
+            max-width: 100%;
+            height: auto;
         }
 
         /* Navigation */
@@ -1366,6 +1376,10 @@
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('../service-worker.js').then((registration) => {
                     console.log('Service Worker registered successfully:', registration);
+                    if (registration.waiting) {
+                        registration.waiting.postMessage({ type: 'SKIP_WAITING' });
+                    }
+                    registration.update();
                 }).catch((error) => {
                     console.error('Service Worker registration failed:', error);
                 });
