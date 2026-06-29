@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="description" content="PixelTech Africa - Growth-first digital partner for startups and enterprises. We build scalable digital products that win customers and attract investors.">
     <meta name="theme-color" content="#3b82f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="PixelTech Africa">
     <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%233b82f6;stop-opacity:1' /><stop offset='100%' style='stop-color:%238b5cf6;stop-opacity:1' /></linearGradient></defs><rect fill='url(%23grad)' width='180' height='180' rx='45'/><text x='90' y='90' font-size='70' font-weight='bold' fill='white' text-anchor='middle' dominant-baseline='central'>PT</text></svg>">
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="../manifest.json">
     <title>PixelTech Africa - Growth-First Digital Partner</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -29,12 +29,17 @@
             --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
         }
 
+        html {
+            overflow-x: hidden;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             background-color: var(--primary-dark);
             color: var(--text-primary);
             line-height: 1.6;
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
         /* Navigation */
@@ -799,20 +804,77 @@
         }
 
         @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.25rem;
+            }
+
             .nav-links {
                 display: none;
             }
 
+            .hero {
+                margin-top: 72px;
+                padding: 3rem 1.25rem 2.5rem;
+                gap: 2rem;
+            }
+
             .hero h1 {
-                font-size: 2.5rem;
+                font-size: clamp(2rem, 8vw, 2.5rem);
             }
 
-            .stats {
-                grid-template-columns: 1fr;
+            .hero p {
+                font-size: 1rem;
             }
 
+            .hero-buttons,
+            .cta-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .hero-buttons .btn-primary,
+            .hero-buttons .btn-secondary,
+            .cta-buttons .btn-primary,
+            .cta-buttons .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-devices {
+                order: 0;
+                margin-bottom: 1rem;
+            }
+
+            .device-phone {
+                display: none;
+            }
+
+            .stats,
+            .services-grid,
+            .portfolio-grid,
+            .testimonials-grid,
             .footer-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .services,
+            .portfolio,
+            .testimonials,
+            .cta,
+            footer {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .cta {
+                margin: 0 1.25rem;
+                padding: 2.5rem 1.25rem;
+            }
+
+            .portfolio-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
             }
 
             .modal-content {
@@ -834,6 +896,39 @@
                 width: 60px;
                 height: 60px;
                 font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .logo > div > div:first-child {
+                font-size: 0.95rem !important;
+            }
+
+            .hero {
+                padding-top: 2.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+
+            .tag {
+                font-size: 0.8rem;
+                padding: 0.45rem 0.85rem;
+            }
+
+            .service-card,
+            .testimonial-card,
+            .stat-card {
+                padding: 1.5rem;
+            }
+
+            .cta h2 {
+                font-size: 1.8rem;
             }
         }
     </style>
@@ -1269,7 +1364,7 @@
         // Register Service Worker
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('service-worker.js').then((registration) => {
+                navigator.serviceWorker.register('../service-worker.js').then((registration) => {
                     console.log('Service Worker registered successfully:', registration);
                 }).catch((error) => {
                     console.error('Service Worker registration failed:', error);

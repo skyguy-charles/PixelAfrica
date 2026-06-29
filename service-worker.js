@@ -2,7 +2,9 @@ const CACHE_NAME = 'pixeltech-v1';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
-  '/manifest.json'
+  '/src/index.html',
+  '/manifest.json',
+  '/service-worker.js'
 ];
 
 // Install event - cache essential assets

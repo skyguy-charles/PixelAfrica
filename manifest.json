@@ -2,7 +2,7 @@
   "name": "PixelTech Africa - Growth-First Digital Partner",
   "short_name": "PixelTech Africa",
   "description": "Growth-first digital partner for startups and enterprises building scalable digital products.",
-  "start_url": "/index.html",
+  "start_url": "/src/index.html",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
