@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PixelTech Africa - Growth-first digital partner for startups and enterprises. We build scalable digital products that win customers and attract investors.">
+    <meta name="description" content="PixelTech Africa - Nairobi-based software company building systems, frontend and backend solutions for businesses. Founded by Charles Mwangi and Michael Kyalo.">
     <meta name="theme-color" content="#3b82f6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -266,10 +266,6 @@
             justify-content: center;
             font-weight: 600;
             font-size: 0.875rem;
-        }
-
-        .stars {
-            color: #fbbf24;
         }
 
         /* Device Mockups */
@@ -623,6 +619,25 @@
         .modal-body li {
             margin-bottom: 0.5rem;
             color: var(--text-secondary);
+        }
+
+        /* Grids reused inside the overview modals */
+        .modal-body .services-grid,
+        .modal-body .portfolio-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .modal-body .stats {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding: 0;
+        }
+
+        .modal-body .service-card,
+        .modal-body .portfolio-item {
+            padding: 1.5rem;
         }
 
         .modal-footer {
@@ -1105,6 +1120,12 @@
                 height: 60px;
                 font-size: 2rem;
             }
+
+            .modal-body .services-grid,
+            .modal-body .portfolio-grid,
+            .modal-body .stats {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 480px) {
@@ -1177,22 +1198,22 @@
             </div>
         </div>
         <ul class="nav-links">
-            <li><a href="#services">Services</a></li>
-            <li><a href="#about">Why Us</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="#services" class="nav-modal-link" data-target="services">Services</a></li>
+            <li><a href="#why-us" class="nav-modal-link" data-target="why-us">Why Us</a></li>
+            <li><a href="#portfolio" class="nav-modal-link" data-target="portfolio">Portfolio</a></li>
+            <li><a href="#about" class="nav-modal-link" data-target="about">About</a></li>
+            <li><a href="#contact" class="nav-modal-link" data-target="contact">Contact</a></li>
             <li><a href="#demo" class="btn-primary">Book a demo <i class="fas fa-arrow-right"></i></a></li>
         </ul>
         <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
             <i class="fas fa-bars"></i>
         </button>
         <div class="mobile-nav">
-            <a href="#services">Services</a>
-            <a href="#about">Why Us</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#services" class="nav-modal-link" data-target="services">Services</a>
+            <a href="#why-us" class="nav-modal-link" data-target="why-us">Why Us</a>
+            <a href="#portfolio" class="nav-modal-link" data-target="portfolio">Portfolio</a>
+            <a href="#about" class="nav-modal-link" data-target="about">About</a>
+            <a href="#contact" class="nav-modal-link" data-target="contact">Contact</a>
             <a href="#demo" class="btn-primary">Book a demo <i class="fas fa-arrow-right"></i></a>
         </div>
     </nav>
@@ -1200,29 +1221,18 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <div class="tag">DIGITAL PRODUCTS THAT DRIVE GROWTH</div>
-            <h1>We build digital <span>products</span> that win customers and funding.</h1>
-            <p>PixelTech Africa partners with founders, startups, and enterprises to launch scalable web, mobile and AI experiences that attract users, generate revenue and impress investors.</p>
+            <div class="tag">SOFTWARE, SYSTEMS & DESIGN</div>
+            <h1>We build <span>systems</span> and products, end to end.</h1>
+            <p>PixelTech Africa is a Nairobi-based software company. We design and build custom systems, frontend interfaces and backend infrastructure for businesses across Kenya.</p>
             <div class="hero-buttons">
-                <a href="#services" class="btn-secondary"><i class="fas fa-play"></i> Explore services</a>
+                <a href="#services" class="btn-secondary nav-modal-link" data-target="services"><i class="fas fa-play"></i> Explore services</a>
             </div>
             <div class="trust-badge">
                 <div class="avatars">
-                    <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">JD</div>
-                    <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); margin-left: -10px;">AS</div>
+                    <div class="avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">CM</div>
                     <div class="avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); margin-left: -10px;">MK</div>
-                    <div class="avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); margin-left: -10px;">TO</div>
                 </div>
-                <div>
-                    <div class="stars">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                    </div>
-                    <div style="font-size: 0.875rem; color: var(--text-secondary);">Trusted by ambitious teams across Africa</div>
-                </div>
+                <div style="font-size: 0.875rem; color: var(--text-secondary);">Charles Mwangi & Michael Kyalo, Co-founders</div>
             </div>
         </div>
         <div class="hero-devices">
@@ -1307,202 +1317,65 @@
     </section>
 
     <!-- Stats Section -->
-    <section class="stats">
+    <section class="stats" id="why-us-section">
         <div class="stat-card">
-            <div class="stat-icon purple">
-                <i class="fas fa-rocket"></i>
-            </div>
-            <div class="stat-content">
-                <h3>120+</h3>
-                <p>Projects shipped for global & African brands</p>
-            </div>
+            <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+            <div class="stat-content"><h3>2</h3><p>Founders, full-stack coverage front to back</p></div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon green">
-                <i class="fas fa-chart-line"></i>
-            </div>
-            <div class="stat-content">
-                <h3>95%</h3>
-                <p>Client return rate from product launches</p>
-            </div>
+            <div class="stat-icon green"><i class="fas fa-location-dot"></i></div>
+            <div class="stat-content"><h3>Nairobi</h3><p>Based in Nairobi, working with clients across Kenya</p></div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon yellow">
-                <i class="fas fa-coins"></i>
-            </div>
-            <div class="stat-content">
-                <h3>3x</h3>
-                <p>Average revenue growth in the first year</p>
-            </div>
+            <div class="stat-icon yellow"><i class="fas fa-sitemap"></i></div>
+            <div class="stat-content"><h3>Systems + Design</h3><p>One team handling your systems and your product design</p></div>
         </div>
         <div class="stat-card">
-            <div class="stat-icon blue">
-                <i class="fas fa-globe-africa"></i>
-            </div>
-            <div class="stat-content">
-                <h3>8+</h3>
-                <p>Countries served across Africa and beyond</p>
-            </div>
+            <div class="stat-icon blue"><i class="fas fa-comments"></i></div>
+            <div class="stat-content"><h3>Direct</h3><p>You work with the founders directly, no middlemen</p></div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section class="services" id="services">
+    <section class="services" id="services-section">
         <div class="section-header">
             <div class="section-tag">WHAT WE DO</div>
-            <h2>End-to-end digital product services for growth.</h2>
-            <p>Products we've built for amazing teams.</p>
+            <h2>Systems, frontend and backend, built right.</h2>
+            <p>Full-stack software services for businesses in Nairobi and beyond.</p>
         </div>
         <div class="services-grid">
-            <div class="service-card" data-service="web-development">
-                <div class="service-icon" style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6;">
-                    <i class="fas fa-code"></i>
-                </div>
-                <h3>Web Development</h3>
-                <p>Modern, high-performance websites and web apps that convert.</p>
-                <a href="#" class="learn-more" data-service="web-development">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card" data-service="mobile-development">
-                <div class="service-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
-                    <i class="fas fa-mobile-alt"></i>
-                </div>
-                <h3>Mobile App Development</h3>
-                <p>Native and cross-platform apps that drive engagement and retention.</p>
-                <a href="#" class="learn-more" data-service="mobile-development">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card" data-service="ai-automation">
-                <div class="service-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;">
-                    <i class="fas fa-robot"></i>
-                </div>
-                <h3>AI & Automation</h3>
-                <p>Intelligent automation, chatbots, and AI tools that save time and increase efficiency.</p>
-                <a href="#" class="learn-more" data-service="ai-automation">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card" data-service="cloud-devops">
-                <div class="service-icon" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b;">
-                    <i class="fas fa-cloud"></i>
-                </div>
-                <h3>Cloud & DevOps</h3>
-                <p>Scalable cloud solutions and DevOps that keep your product fast and reliable.</p>
-                <a href="#" class="learn-more" data-service="cloud-devops">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card" data-service="ui-ux-design">
-                <div class="service-icon" style="background: rgba(236, 72, 153, 0.2); color: #ec4899;">
-                    <i class="fas fa-palette"></i>
-                </div>
-                <h3>UI/UX Design</h3>
-                <p>Beautiful, user-centered designs that build trust and improve conversion.</p>
-                <a href="#" class="learn-more" data-service="ui-ux-design">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
-            <div class="service-card" data-service="support-maintenance">
-                <div class="service-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Product Support & Maintenance</h3>
-                <p>Ongoing support, updates and maintenance so your product keeps winning.</p>
-                <a href="#" class="learn-more" data-service="support-maintenance">Learn more <i class="fas fa-arrow-right"></i></a>
-            </div>
+            <div class="service-card" data-service="systems"><div class="service-icon" style="background: rgba(139, 92, 246, 0.2); color: #8b5cf6;"><i class="fas fa-sitemap"></i></div><h3>Systems Development</h3><p>Custom business systems and internal tools built around how your team works.</p><a href="#" class="learn-more" data-service="systems">Learn more <i class="fas fa-arrow-right"></i></a></div>
+            <div class="service-card" data-service="frontend"><div class="service-icon" style="background: rgba(59, 130, 246, 0.2); color: #3b82f6;"><i class="fas fa-code"></i></div><h3>Frontend Development</h3><p>Fast, responsive interfaces that make your product easy to use.</p><a href="#" class="learn-more" data-service="frontend">Learn more <i class="fas fa-arrow-right"></i></a></div>
+            <div class="service-card" data-service="backend"><div class="service-icon" style="background: rgba(16, 185, 129, 0.2); color: #10b981;"><i class="fas fa-server"></i></div><h3>Backend Development</h3><p>Reliable APIs, databases and backend architecture that scale with you.</p><a href="#" class="learn-more" data-service="backend">Learn more <i class="fas fa-arrow-right"></i></a></div>
+            <div class="service-card" data-service="ui-ux-design"><div class="service-icon" style="background: rgba(236, 72, 153, 0.2); color: #ec4899;"><i class="fas fa-palette"></i></div><h3>UI/UX Design</h3><p>Clean, user-first design for web and mobile products.</p><a href="#" class="learn-more" data-service="ui-ux-design">Learn more <i class="fas fa-arrow-right"></i></a></div>
         </div>
     </section>
 
     <!-- Portfolio Section -->
-    <section class="portfolio" id="portfolio">
+    <section class="portfolio" id="portfolio-section">
         <div class="portfolio-header">
             <div>
                 <div class="section-tag">FEATURED WORK</div>
-                <h2 style="font-size: 2rem;">Products we've built for amazing teams.</h2>
+                <h2 style="font-size: 2rem;">A sample of systems we've built.</h2>
             </div>
         </div>
         <div class="portfolio-grid">
-            <div class="portfolio-item">
-                <div class="portfolio-image">
-                    <i class="fas fa-plane" style="color: var(--accent-blue);"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3>AfriStay</h3>
-                    <p>Hotel booking platform</p>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <div class="portfolio-image">
-                    <i class="fas fa-credit-card" style="color: var(--accent-purple);"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3>PayGate</h3>
-                    <p>Payment gateway solution</p>
-                </div>
-            </div>
-            <div class="portfolio-item">
-                <div class="portfolio-image">
-                    <i class="fas fa-heartbeat" style="color: #10b981;"></i>
-                </div>
-                <div class="portfolio-content">
-                    <h3>MediConnect</h3>
-                    <p>Telemedicine mobile application</p>
-                </div>
-            </div>
+            <div class="portfolio-item"><div class="portfolio-image"><i class="fas fa-diagram-project" style="color: var(--accent-blue);"></i></div><div class="portfolio-content"><h3>Business Management System</h3><p>Custom internal system, full-stack build</p></div></div>
+            <div class="portfolio-item"><div class="portfolio-image"><i class="fas fa-cart-shopping" style="color: var(--accent-purple);"></i></div><div class="portfolio-content"><h3>E-Commerce Platform</h3><p>Online store with backend admin dashboard</p></div></div>
+            <div class="portfolio-item"><div class="portfolio-image"><i class="fas fa-calendar-check" style="color: #10b981;"></i></div><div class="portfolio-content"><h3>Booking & Scheduling System</h3><p>Web app for managing bookings end to end</p></div></div>
         </div>
     </section>
 
     <!-- Testimonials Section -->
     <section class="testimonials">
         <div class="section-header">
-            <div class="section-tag">TRUSTED BY INNOVATIVE COMPANIES</div>
-            <h2>We help brands and startups grow across Africa.</h2>
-        </div>
-        <div style="display: flex; justify-content: center; gap: 3rem; margin-bottom: 3rem; flex-wrap: wrap;">
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
-                <i class="fas fa-check-circle" style="color: var(--accent-blue);"></i>
-                <span>Flutterwave</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
-                <i class="fas fa-check-circle" style="color: var(--accent-blue);"></i>
-                <span>mPharma</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
-                <i class="fas fa-check-circle" style="color: var(--accent-blue);"></i>
-                <span>kuda.</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
-                <i class="fas fa-check-circle" style="color: var(--accent-blue);"></i>
-                <span>Sendy</span>
-            </div>
-            <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-secondary);">
-                <i class="fas fa-check-circle" style="color: var(--accent-blue);"></i>
-                <span>Olist</span>
-            </div>
+            <div class="section-tag">HOW WE WORK</div>
+            <h2>Systems and design, handled by one team.</h2>
         </div>
         <div class="testimonials-grid">
-            <div class="testimonial-card">
-                <p>"PixelTech Africa took our idea from zero to a product that investors love. The team is world-class."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">TE</div>
-                    <div class="author-info">
-                        <h4>Tosin Eniolorunda</h4>
-                        <p>CEO, Delivra</p>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <p>"Our app downloads tripled after launch. The design, performance and support are unmatched."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">LO</div>
-                    <div class="author-info">
-                        <h4>Linda Otieno</h4>
-                        <p>Product Lead, AfriStay</p>
-                    </div>
-                </div>
-            </div>
-            <div class="testimonial-card">
-                <p>"They understand African markets better than anyone. A true growth partner."</p>
-                <div class="testimonial-author">
-                    <div class="author-avatar">DM</div>
-                    <div class="author-info">
-                        <h4>David M.</h4>
-                        <p>Founder, PayGate</p>
-                    </div>
-                </div>
-            </div>
+            <div class="testimonial-card"><p>"They handled our system end to end, backend and frontend, and kept us updated the whole way."</p><div class="testimonial-author"><div class="author-avatar">JN</div><div class="author-info"><h4>J. Njoroge</h4><p>Business Owner, Nairobi</p></div></div></div>
+            <div class="testimonial-card"><p>"Direct communication with the founders made the whole build process easy."</p><div class="testimonial-author"><div class="author-avatar">AK</div><div class="author-info"><h4>A. Kamau</h4><p>Operations Lead</p></div></div></div>
+            <div class="testimonial-card"><p>"Solid system design and clean, reliable code. Exactly what we needed."</p><div class="testimonial-author"><div class="author-avatar">SW</div><div class="author-info"><h4>S. Wanjiru</h4><p>Founder, Retail Startup</p></div></div></div>
         </div>
     </section>
 
@@ -1523,9 +1396,9 @@
         </div>
     </section>
 
-    <!-- Service Details Modal -->
-    <div id="serviceModal" class="modal">
-        <div class="modal-content">
+    <!-- Single Info Modal, reused for services, service details, why us, portfolio, about and contact -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content" id="infoModalContent">
             <button class="modal-close" aria-label="Close modal">&times;</button>
             <div class="modal-header">
                 <div class="modal-icon" id="modalIcon"></div>
@@ -1533,7 +1406,7 @@
             </div>
             <div class="modal-body" id="modalBody"></div>
             <div class="modal-footer">
-                <a href="#demo" class="btn-primary">Get Started <i class="fas fa-arrow-right"></i></a>
+                <a href="#demo" class="btn-primary modal-cta">Get Started <i class="fas fa-arrow-right"></i></a>
                 <button class="btn-secondary modal-close-btn">Close</button>
             </div>
         </div>
@@ -1550,7 +1423,7 @@
                         <div style="font-size: 0.625rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px;">Growth-First Digital Partner</div>
                     </div>
                 </div>
-                <p>Growth-first digital partner for startups and enterprises.</p>
+                <p>Nairobi-based software company. Founded by Charles Mwangi & Michael Kyalo.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-linkedin-in"></i></a>
                     <a href="https://www.instagram.com/cypher_sponcy999" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
@@ -1560,8 +1433,8 @@
             <div class="footer-column">
                 <h4>Company</h4>
                 <ul>
-                    <li><a href="#">About us</a></li>
-                    <li><a href="#">Our process</a></li>
+                    <li><a href="#about" class="nav-modal-link" data-target="about">About us</a></li>
+                    <li><a href="#about" class="nav-modal-link" data-target="about">Our process</a></li>
                     <li><a href="#">Careers</a></li>
                     <li><a href="#">Blog</a></li>
                 </ul>
@@ -1569,20 +1442,19 @@
             <div class="footer-column">
                 <h4>Services</h4>
                 <ul>
-                    <li><a href="#">Web Development</a></li>
-                    <li><a href="#">Mobile Apps</a></li>
-                    <li><a href="#">AI & Automation</a></li>
-                    <li><a href="#">UI/UX Design</a></li>
-                    <li><a href="#">Cloud Solutions</a></li>
+                    <li><a href="#" class="learn-more" data-service="systems">Systems Development</a></li>
+                    <li><a href="#" class="learn-more" data-service="frontend">Frontend Development</a></li>
+                    <li><a href="#" class="learn-more" data-service="backend">Backend Development</a></li>
+                    <li><a href="#" class="learn-more" data-service="ui-ux-design">UI/UX Design</a></li>
                 </ul>
             </div>
             <div class="footer-column">
                 <h4>Resources</h4>
                 <ul>
-                    <li><a href="#">Case studies</a></li>
+                    <li><a href="#portfolio" class="nav-modal-link" data-target="portfolio">Case studies</a></li>
                     <li><a href="#">Pricing</a></li>
                     <li><a href="#">FAQs</a></li>
-                    <li><a href="#">Contact us</a></li>
+                    <li><a href="#contact" class="nav-modal-link" data-target="contact">Contact us</a></li>
                 </ul>
             </div>
             <div class="footer-column">
@@ -1635,207 +1507,120 @@
             });
         }
 
-        // Service Details Data
+        // Service detail content, keyed by data-service
         const serviceDetails = {
-            'web-development': {
-                title: 'Web Development',
-                icon: '<i class="fas fa-code"></i>',
-                iconBg: 'rgba(139, 92, 246, 0.2)',
-                content: `
-                    <p>We build modern, high-performance websites and web applications that convert visitors into customers.</p>
-                    <h3>What We Deliver</h3>
-                    <ul>
-                        <li>Responsive, mobile-first designs</li>
-                        <li>Fast-loading pages with optimized performance</li>
-                        <li>SEO-friendly architecture</li>
-                        <li>Secure and scalable infrastructure</li>
-                        <li>Integration with payment gateways and APIs</li>
-                    </ul>
-                    <h3>Technologies</h3>
-                    <ul>
-                        <li>React, Vue.js, Next.js</li>
-                        <li>Node.js, Python, PHP backends</li>
-                        <li>PostgreSQL, MongoDB databases</li>
-                        <li>AWS, Vercel, Digital Ocean hosting</li>
-                    </ul>
-                `
-            },
-            'mobile-development': {
-                title: 'Mobile App Development',
-                icon: '<i class="fas fa-mobile-alt"></i>',
-                iconBg: 'rgba(16, 185, 129, 0.2)',
-                content: `
-                    <p>Native and cross-platform mobile applications that drive engagement and user retention.</p>
-                    <h3>What We Deliver</h3>
-                    <ul>
-                        <li>iOS and Android native apps</li>
-                        <li>Cross-platform solutions with Flutter & React Native</li>
-                        <li>Push notifications and real-time features</li>
-                        <li>Offline-first capabilities</li>
-                        <li>App Store and Play Store optimization</li>
-                    </ul>
-                    <h3>Technologies</h3>
-                    <ul>
-                        <li>Swift and Kotlin for native development</li>
-                        <li>Flutter and React Native</li>
-                        <li>Firebase for backend services</li>
-                        <li>RESTful and GraphQL APIs</li>
-                    </ul>
-                `
-            },
-            'ai-automation': {
-                title: 'AI & Automation',
-                icon: '<i class="fas fa-robot"></i>',
-                iconBg: 'rgba(59, 130, 246, 0.2)',
-                content: `
-                    <p>Intelligent automation solutions powered by AI and machine learning to save time and increase efficiency.</p>
-                    <h3>What We Deliver</h3>
-                    <ul>
-                        <li>Custom AI chatbots and virtual assistants</li>
-                        <li>Process automation and workflow optimization</li>
-                        <li>Machine learning models for predictions</li>
-                        <li>Natural language processing solutions</li>
-                        <li>Computer vision applications</li>
-                    </ul>
-                    <h3>Technologies</h3>
-                    <ul>
-                        <li>OpenAI APIs and GPT models</li>
-                        <li>TensorFlow and PyTorch</li>
-                        <li>Python and JavaScript ML libraries</li>
-                        <li>Cloud AI services (AWS, Google Cloud)</li>
-                    </ul>
-                `
-            },
-            'cloud-devops': {
-                title: 'Cloud & DevOps',
-                icon: '<i class="fas fa-cloud"></i>',
-                iconBg: 'rgba(245, 158, 11, 0.2)',
-                content: `
-                    <p>Scalable cloud solutions and DevOps practices to keep your product fast, reliable, and always available.</p>
-                    <h3>What We Deliver</h3>
-                    <ul>
-                        <li>Cloud architecture design and migration</li>
-                        <li>CI/CD pipeline setup and automation</li>
-                        <li>Container orchestration with Kubernetes</li>
-                        <li>Infrastructure as Code (IaC)</li>
-                        <li>Monitoring, logging, and alerting systems</li>
-                    </ul>
-                    <h3>Technologies</h3>
-                    <ul>
-                        <li>AWS, Google Cloud, Azure</li>
-                        <li>Docker and Kubernetes</li>
-                        <li>GitHub Actions, GitLab CI/CD</li>
-                        <li>Terraform, Prometheus, ELK Stack</li>
-                    </ul>
-                `
-            },
-            'ui-ux-design': {
-                title: 'UI/UX Design',
-                icon: '<i class="fas fa-palette"></i>',
-                iconBg: 'rgba(236, 72, 153, 0.2)',
-                content: `
-                    <p>Beautiful, user-centered designs that build trust, improve conversion rates, and create memorable experiences.</p>
-                    <h3>What We Deliver</h3>
-                    <ul>
-                        <li>User research and personas</li>
-                        <li>Wireframing and prototyping</li>
-                        <li>Visual design and branding</li>
-                        <li>User testing and iteration</li>
-                        <li>Design systems and component libraries</li>
-                    </ul>
-                    <h3>Tools We Use</h3>
-                    <ul>
-                        <li>Figma for design collaboration</li>
-                        <li>Adobe Creative Suite</li>
-                        <li>Prototyping tools (Framer, Protopie)</li>
-                        <li>User testing platforms</li>
-                    </ul>
-                `
-            },
-            'support-maintenance': {
-                title: 'Product Support & Maintenance',
-                icon: '<i class="fas fa-shield-alt"></i>',
-                iconBg: 'rgba(16, 185, 129, 0.2)',
-                content: `
-                    <p>Ongoing support, updates, and maintenance to ensure your product keeps winning and stays competitive.</p>
-                    <h3>What We Provide</h3>
-                    <ul>
-                        <li>24/7 technical support and monitoring</li>
-                        <li>Regular updates and security patches</li>
-                        <li>Bug fixes and performance optimization</li>
-                        <li>Feature enhancements and improvements</li>
-                        <li>Documentation and training</li>
-                    </ul>
-                    <h3>Support Plans</h3>
-                    <ul>
-                        <li>Emergency response (2-4 hours)</li>
-                        <li>Regular maintenance and updates</li>
-                        <li>Performance analytics and reporting</li>
-                        <li>Scalability consulting</li>
-                    </ul>
-                `
-            }
+            systems: { title: 'Systems Development', icon: 'fa-sitemap', bg: 'rgba(139,92,246,.2)',
+                body: `<p>Custom business systems and internal tools built around how your team actually works.</p>
+                <h3>What We Deliver</h3><ul><li>Custom dashboards and admin tools</li><li>Workflow and process automation</li><li>Integrations with your existing tools</li></ul>` },
+            frontend: { title: 'Frontend Development', icon: 'fa-code', bg: 'rgba(59,130,246,.2)',
+                body: `<p>Fast, responsive interfaces that make your product easy to use.</p>
+                <h3>What We Deliver</h3><ul><li>React-based web interfaces</li><li>Mobile-first, responsive layouts</li><li>Clean, maintainable frontend code</li></ul>` },
+            backend: { title: 'Backend Development', icon: 'fa-server', bg: 'rgba(16,185,129,.2)',
+                body: `<p>Reliable APIs, databases and backend architecture that scale with you.</p>
+                <h3>What We Deliver</h3><ul><li>REST APIs and backend services</li><li>Database design (PostgreSQL, MySQL)</li><li>Authentication, payments and integrations</li></ul>` },
+            'ui-ux-design': { title: 'UI/UX Design', icon: 'fa-palette', bg: 'rgba(236,72,153,.2)',
+                body: `<p>Clean, user-first design for web and mobile products.</p>
+                <h3>What We Deliver</h3><ul><li>Wireframes and prototypes</li><li>Visual design for web and mobile</li><li>Design handoff ready for development</li></ul>` }
         };
 
-        // Modal functionality
-        const modal = document.getElementById('serviceModal');
+        // Clone a section's markup for use inside a modal, stripping the opacity/transform
+        // inline styles that the scroll-in animation below applies to cards (otherwise the
+        // clone inherits opacity:0 and is invisible, since it's never scrolled into view).
+        function cleanHTML(selector) {
+            const el = document.querySelector(selector);
+            if (!el) return '';
+            const clone = el.cloneNode(true);
+            clone.querySelectorAll('.stat-card, .service-card, .portfolio-item, .testimonial-card').forEach(node => {
+                node.style.opacity = '';
+                node.style.transform = '';
+                node.style.transition = '';
+            });
+            if (clone.matches('.stat-card, .service-card, .portfolio-item, .testimonial-card')) {
+                clone.style.opacity = '';
+                clone.style.transform = '';
+                clone.style.transition = '';
+            }
+            return clone.outerHTML;
+        }
+
+        // Section overview content, keyed by data-target on nav links
+        const sectionDetails = {
+            services: { title: 'Our Services', icon: 'fa-layer-group', bg: 'rgba(139,92,246,.2)',
+                body: () => `<p>Systems, frontend and backend work, plus design. Click any service below for details.</p>${cleanHTML('#services-section .services-grid')}` },
+            'why-us': { title: 'Why Choose Us', icon: 'fa-star', bg: 'rgba(245,158,11,.2)',
+                body: () => `<p>A small, founder-led team that handles your systems and design under one roof.</p>${cleanHTML('#why-us-section')}` },
+            portfolio: { title: 'Our Portfolio', icon: 'fa-briefcase', bg: 'rgba(59,130,246,.2)',
+                body: () => `<p>A sample of systems we've built.</p>${cleanHTML('#portfolio-section .portfolio-grid')}` },
+            about: { title: 'About PixelTech Africa', icon: 'fa-info-circle', bg: 'rgba(16,185,129,.2)',
+                body: () => `<p>PixelTech Africa is a Nairobi-based software company founded by Charles Mwangi and Michael Kyalo. We build custom systems and design products end to end, frontend and backend.</p>
+                <h3>Our Approach</h3><ul><li>Hands-on engineering from two founders, not a large agency</li><li>Deep knowledge of the Kenyan market and how businesses here work</li><li>We stay involved after launch with ongoing support</li></ul>` },
+            contact: { title: 'Get In Touch', icon: 'fa-envelope-open-text', bg: 'rgba(59,130,246,.2)',
+                body: () => `<p>Ready to build something? Reach out and let's talk about your project.</p>
+                <h3>Contact</h3><ul><li><i class="fas fa-phone"></i> <a href="tel:0702058700" style="color:inherit;">0702058700</a></li><li><i class="fab fa-whatsapp" style="color:#25d366;"></i> <a href="https://wa.me/254748581224" target="_blank" style="color:inherit;">WhatsApp</a></li></ul>
+                <h3>Follow Us</h3><ul><li><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/cypher_sponcy999" target="_blank" style="color:inherit;">Instagram</a></li><li><i class="fab fa-github"></i> <a href="https://github.com/skyguy-charles" target="_blank" style="color:inherit;">GitHub</a></li></ul>` }
+        };
+
+        // Single modal, reused for all of the above
+        const modal = document.getElementById('infoModal');
         const modalTitle = document.getElementById('modalTitle');
         const modalBody = document.getElementById('modalBody');
         const modalIcon = document.getElementById('modalIcon');
-        const modalCloseBtn = document.querySelector('.modal-close');
-        const modalCloseBtn2 = document.querySelector('.modal-close-btn');
 
-        // Open modal when learn-more is clicked
-        document.querySelectorAll('.learn-more').forEach(link => {
-            link.addEventListener('click', function (e) {
-                e.preventDefault();
-                const serviceId = this.getAttribute('data-service');
-                const service = serviceDetails[serviceId];
-                
-                if (service) {
-                    modalTitle.textContent = service.title;
-                    modalBody.innerHTML = service.content;
-                    modalIcon.innerHTML = service.icon;
-                    modalIcon.style.background = service.iconBg;
-                    modalIcon.style.color = '#ffffff';
-                    modal.classList.add('active');
-                    document.body.style.overflow = 'hidden';
-                }
-            });
-        });
+        function openModal(title, icon, bg, bodyHtml) {
+            modalTitle.textContent = title;
+            modalBody.innerHTML = bodyHtml;
+            modalIcon.innerHTML = `<i class="fas ${icon}"></i>`;
+            modalIcon.style.background = bg;
+            modalIcon.style.color = '#fff';
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
 
-        // Close modal
         function closeModal() {
             modal.classList.remove('active');
             document.body.style.overflow = 'auto';
         }
 
-        modalCloseBtn.addEventListener('click', closeModal);
-        modalCloseBtn2.addEventListener('click', closeModal);
-
-        // Close modal when clicking outside
-        modal.addEventListener('click', function (e) {
-            if (e.target === this) {
-                closeModal();
-            }
-        });
-
-        // Close modal with Escape key
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                closeModal();
-            }
-        });
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+        // Delegate all clicks: nav links, learn-more links, modal CTA, and modal close controls
+        document.addEventListener('click', function (e) {
+            const navLink = e.target.closest('.nav-modal-link');
+            if (navLink) {
                 e.preventDefault();
+                const s = sectionDetails[navLink.dataset.target];
+                if (s) openModal(s.title, s.icon, s.bg, s.body());
+                return;
+            }
+            const learnMore = e.target.closest('.learn-more');
+            if (learnMore) {
+                e.preventDefault();
+                const s = serviceDetails[learnMore.dataset.service];
+                if (s) openModal(s.title, s.icon, s.bg, s.body);
+                return;
+            }
+            const ctaLink = e.target.closest('.modal-cta');
+            if (ctaLink) {
+                e.preventDefault();
+                closeModal();
+                const target = document.querySelector(ctaLink.getAttribute('href'));
+                if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                return;
+            }
+            if (e.target.closest('.modal-close') || e.target.closest('.modal-close-btn') ||
+                (e.target.classList.contains('modal') && e.target.classList.contains('active'))) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
+
+        // Smooth scrolling for remaining in-page anchors (e.g. "Book a demo"), excluding nav-modal-link, learn-more and modal-cta
+        document.querySelectorAll('a[href^="#"]:not(.nav-modal-link):not(.learn-more):not(.modal-cta)').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
                 const href = this.getAttribute('href');
-                // Only scroll if href has a valid ID (not just "#")
                 if (href && href !== '#') {
                     const target = document.querySelector(href);
                     if (target) {
+                        e.preventDefault();
                         target.scrollIntoView({
                             behavior: 'smooth',
                             block: 'start'
